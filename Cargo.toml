@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.100"
 description = "no_std streaming sync and async encode and decode generation"
+repository = "https://github.com/kralverde/streamy"
 license = "MIT"
 readme = "README.md"
 keywords = ["no-std", "streaming", "encoding", "decoding", "async"]
