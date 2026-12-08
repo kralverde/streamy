@@ -1,0 +1,577 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="2012" viewBox="0 0 1020 2012" role="img" xml:space="preserve">
+  <title>streamable! in source order</title>
+  <desc>The blocks follow the order written in the streamable macro. Arrows move downward through the source. A dashed box is optional. Read and write sit side by side, and either may be written first. Stateless and stateful forms sit side by side. Helper macros are the I/O inside each body. Each example stays closed until its heading is opened.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .disclosure { cursor: pointer; }
+    .disclosure:hover rect { fill: #f4f4f5; }
+    .disclosure:focus { outline: none; }
+    .disclosure:focus-visible rect { stroke: #2563eb; }
+  </style>
+  <rect id="canvas" width="1020" height="2012" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#3f3f46"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="34" font-size="22" font-weight="600" fill="#18181b">streamable!</text>
+  <rect x="760" y="16" width="22" height="14" rx="3" fill="#fafafa" stroke="#27272a" stroke-width="1.5"/>
+  <text x="788" y="28" font-size="13" fill="#3f3f46">Required</text>
+  <rect x="880" y="16" width="22" height="14" rx="3" fill="#ffffff" stroke="#27272a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="908" y="28" font-size="13" fill="#3f3f46">Optional</text>
+
+  <rect x="20" y="52" width="460" height="108" rx="10" fill="#fafafa" stroke="#27272a" stroke-width="1.5"/>
+  <text x="36" y="74" font-size="12" font-weight="600" fill="#3f3f46">Required</text>
+  <text class="code" x="36" y="96" font-size="15" fill="#18181b">streamable! {</text>
+  <text class="code" x="36" y="118" font-size="15" fill="#18181b">    impl Type</text>
+  <text x="36" y="142" font-size="14" fill="#3f3f46">Opens the layout and names the type.</text>
+
+  <rect x="520" y="52" width="480" height="148" rx="10" fill="#ffffff" stroke="#27272a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="536" y="74" font-size="12" font-weight="600" fill="#3f3f46">Optional · on that same line</text>
+  <text class="code" x="536" y="96" font-size="15" fill="#18181b">impl [T] Type</text>
+  <text x="536" y="120" font-size="14" fill="#3f3f46">Adds type, lifetime, or const parameters.</text>
+  <text x="536" y="140" font-size="14" fill="#3f3f46">For a layout that depends on another</text>
+  <text x="536" y="160" font-size="14" fill="#3f3f46">type, such as Packet&lt;S&gt; or [T; N].</text>
+  <path d="M 520 110 H 488" fill="none" stroke="#3f3f46" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <path d="M 250 160 V 392" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+  <rect x="300" y="212" width="700" height="112" rx="10" fill="#ffffff" stroke="#27272a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="316" y="234" font-size="12" font-weight="600" fill="#3f3f46">Optional · after the type</text>
+  <text class="code" x="316" y="256" font-size="15" fill="#18181b">where { T: Bound }</text>
+  <text x="316" y="278" font-size="14" fill="#3f3f46">Bounds copied onto every generated impl, including the read error.</text>
+  <text x="316" y="300" font-size="14" fill="#3f3f46">For bounds that read and write share.</text>
+  <path d="M 250 268 H 300" fill="none" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <text x="280" y="378" font-size="16" font-weight="600" fill="#18181b">Functions</text>
+  <text x="370" y="378" font-size="14" fill="#3f3f46">At least one. Either may be written first.</text>
+  <path d="M 250 392 H 620" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+  <path d="M 620 392 V 428 H 260" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 620 428 H 760" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 260 428 V 486 H 137" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 760 428 V 486 H 637" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+
+  <text x="20" y="472" font-size="15" font-weight="600" fill="#1d4ed8">fn read</text>
+  <text x="520" y="472" font-size="15" font-weight="600" fill="#6d28d9">fn write</text>
+
+  <!-- read async pair -->
+  <path d="M 260 486 H 383" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 137 486 V 500" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 383 486 V 500" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <rect x="20" y="500" width="234" height="168" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="34" y="520" font-size="12" font-weight="600" fill="#1d4ed8">Optional · before fn</text>
+  <text class="code" x="34" y="542" font-size="13" fill="#18181b">async { T: AsyncFromStream }</text>
+  <text class="code" x="34" y="560" font-size="13" fill="#18181b">fn read()</text>
+  <text x="34" y="582" font-size="12" fill="#3f3f46">These bounds replace that</text>
+  <text x="34" y="600" font-size="12" fill="#3f3f46">function's where. For words</text>
+  <text x="34" y="618" font-size="12" fill="#3f3f46">that differ from the sync where.</text>
+  <text x="34" y="640" font-size="12" fill="#3f3f46">An empty async block still counts.</text>
+  <rect x="266" y="500" width="234" height="168" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="280" y="520" font-size="12" font-weight="600" fill="#1d4ed8">Optional · async left out</text>
+  <text class="code" x="280" y="542" font-size="13" fill="#18181b">fn read()</text>
+  <text x="280" y="566" font-size="12" fill="#3f3f46">Starts at fn. The async impl</text>
+  <text x="280" y="584" font-size="12" fill="#3f3f46">copies the function where</text>
+  <text x="280" y="602" font-size="12" fill="#3f3f46">as written.</text>
+
+  <!-- read fn pair -->
+  <path d="M 137 668 V 692 H 383" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 383 668 V 692" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 260 692 V 708 H 137" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 260 708 H 383" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 137 708 V 722" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 383 708 V 722" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <rect x="20" y="722" width="234" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="34" y="744" font-size="12" font-weight="600" fill="#1d4ed8">Pick one · stateless</text>
+  <text class="code" x="34" y="768" font-size="13" fill="#18181b">fn read()</text>
+  <text x="34" y="792" font-size="12" fill="#3f3f46">Decodes Self with no</text>
+  <text x="34" y="810" font-size="12" fill="#3f3f46">caller state.</text>
+  <rect x="266" y="722" width="234" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="280" y="744" font-size="12" font-weight="600" fill="#1d4ed8">Pick one · caller state</text>
+  <text class="code" x="280" y="768" font-size="13" fill="#18181b">fn read(state: &amp;mut State)</text>
+  <text x="280" y="790" font-size="12" fill="#3f3f46">Passes state the caller</text>
+  <text x="280" y="808" font-size="12" fill="#3f3f46">keeps, such as a version</text>
+  <text x="280" y="826" font-size="12" fill="#3f3f46">or a depth. That type is</text>
+  <text x="280" y="844" font-size="12" fill="#3f3f46">State on both impls.</text>
+
+  <path d="M 137 872 V 896 H 383" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 383 872 V 896" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 260 896 V 916" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- read returns, one bracket -->
+  <rect x="20" y="916" width="480" height="100" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="36" y="938" font-size="12" font-weight="600" fill="#1d4ed8">One of these · arrow left out</text>
+  <text class="code" x="36" y="960" font-size="14" fill="#18181b">fn read()</text>
+  <text x="36" y="982" font-size="13" fill="#3f3f46">The read cannot fail, so the error is !.</text>
+  <text x="36" y="1000" font-size="13" fill="#3f3f46">For a value that accepts every sequence.</text>
+  <rect x="20" y="1028" width="480" height="92" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="36" y="1050" font-size="12" font-weight="600" fill="#1d4ed8">Optional</text>
+  <text class="code" x="36" y="1072" font-size="14" fill="#18181b">fn read() -&gt; Result&lt;Self, E&gt;</text>
+  <text x="36" y="1094" font-size="13" fill="#3f3f46">Names the error for input this value rejects. E becomes the read error.</text>
+  <rect x="20" y="1132" width="480" height="94" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="36" y="1154" font-size="12" font-weight="600" fill="#1d4ed8">Optional</text>
+  <text class="code" x="36" y="1176" font-size="14" fill="#18181b">fn read() -&gt; Result&lt;Self, Self::Error&gt;</text>
+  <text x="36" y="1198" font-size="13" fill="#3f3f46">Keeps a ReadError already declared.</text>
+  <path d="M 260 1226 V 1268" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="20" y="1268" width="480" height="92" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="36" y="1290" font-size="12" font-weight="600" fill="#1d4ed8">Optional · after the arrow</text>
+  <text class="code" x="36" y="1312" font-size="14" fill="#18181b">where { T: FromStream }</text>
+  <text x="36" y="1334" font-size="13" fill="#3f3f46">Bounds for this function only. They stay off the read error.</text>
+  <path d="M 260 1360 V 1384" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="20" y="1384" width="480" height="78" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="36" y="1406" font-size="12" font-weight="600" fill="#1d4ed8">Required with the function</text>
+  <text class="code" x="36" y="1428" font-size="14" fill="#18181b">...</text>
+  <text x="36" y="1448" font-size="13" fill="#3f3f46">The decode goes here.</text>
+  <path d="M 260 1462 V 1486" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="20" y="1486" width="480" height="332" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="36" y="1508" font-size="12" font-weight="600" fill="#1d4ed8">Available in the body</text>
+  <text x="36" y="1528" font-size="13" fill="#3f3f46">The only read I/O. Each call awaits in an async impl.</text>
+  <text class="code" x="36" y="1552" font-size="14" fill="#18181b">stream!(Type)</text>
+  <text x="36" y="1570" font-size="13" fill="#3f3f46">Reads a FromStream value.</text>
+  <text class="code" x="36" y="1592" font-size="14" fill="#18181b">stream_with_state!(state =&gt; Type)</text>
+  <text x="36" y="1610" font-size="13" fill="#3f3f46">Reads with that value's state.</text>
+  <text class="code" x="36" y="1632" font-size="14" fill="#18181b">bytes!(&amp;mut buf)</text>
+  <text x="36" y="1650" font-size="13" fill="#3f3f46">Fills a &amp;mut [u8]. A stream failure becomes StreamError.</text>
+  <text class="code" x="36" y="1672" font-size="14" fill="#18181b">skip!(count)</text>
+  <text x="36" y="1690" font-size="13" fill="#3f3f46">Skips count bytes. count is a usize.</text>
+  <text class="code" x="36" y="1712" font-size="14" fill="#18181b">limited!(keep count, { ... })</text>
+  <text x="36" y="1730" font-size="13" fill="#3f3f46">Reads at most count bytes. Later calls use the original stream.</text>
+  <text class="code" x="36" y="1752" font-size="14" fill="#18181b">limited!(discard count, { ... })</text>
+  <text x="36" y="1770" font-size="13" fill="#3f3f46">Skips bytes still inside the limit.</text>
+
+  <!-- write async pair -->
+  <path d="M 760 486 H 883" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 637 486 V 500" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <path d="M 883 486 V 500" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <rect x="520" y="500" width="234" height="168" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="534" y="520" font-size="12" font-weight="600" fill="#6d28d9">Optional · before fn</text>
+  <text class="code" x="534" y="542" font-size="13" fill="#18181b">async { T: AsyncToStream }</text>
+  <text class="code" x="534" y="560" font-size="13" fill="#18181b">fn write(&amp;self)</text>
+  <text x="534" y="582" font-size="12" fill="#3f3f46">These bounds replace that</text>
+  <text x="534" y="600" font-size="12" fill="#3f3f46">function's where. For words</text>
+  <text x="534" y="618" font-size="12" fill="#3f3f46">that differ from the sync where.</text>
+  <text x="534" y="640" font-size="12" fill="#3f3f46">An empty async block still counts.</text>
+  <rect x="766" y="500" width="234" height="168" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="780" y="520" font-size="12" font-weight="600" fill="#6d28d9">Optional · async left out</text>
+  <text class="code" x="780" y="542" font-size="13" fill="#18181b">fn write(&amp;self)</text>
+  <text x="780" y="566" font-size="12" fill="#3f3f46">Starts at fn. The async impl</text>
+  <text x="780" y="584" font-size="12" fill="#3f3f46">copies the function where</text>
+  <text x="780" y="602" font-size="12" fill="#3f3f46">as written.</text>
+
+  <!-- write fn pair -->
+  <path d="M 637 668 V 692 H 883" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 883 668 V 692" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 760 692 V 708 H 637" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 760 708 H 883" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 637 708 V 722" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <path d="M 883 708 V 722" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <rect x="520" y="722" width="234" height="150" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="534" y="744" font-size="12" font-weight="600" fill="#6d28d9">Pick one · stateless</text>
+  <text class="code" x="534" y="768" font-size="13" fill="#18181b">fn write(&amp;self)</text>
+  <text x="534" y="792" font-size="12" fill="#3f3f46">Encodes self with no</text>
+  <text x="534" y="810" font-size="12" fill="#3f3f46">caller state.</text>
+  <rect x="766" y="722" width="234" height="150" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="780" y="744" font-size="12" font-weight="600" fill="#6d28d9">Pick one · caller state</text>
+  <text class="code" x="780" y="766" font-size="13" fill="#18181b">fn write(&amp;self,</text>
+  <text class="code" x="780" y="784" font-size="13" fill="#18181b">    state: &amp;mut State)</text>
+  <text x="780" y="806" font-size="12" fill="#3f3f46">Updates state the caller</text>
+  <text x="780" y="824" font-size="12" fill="#3f3f46">keeps. For a write the next</text>
+  <text x="780" y="842" font-size="12" fill="#3f3f46">call must remember. That</text>
+  <text x="780" y="860" font-size="12" fill="#3f3f46">type is State on both impls.</text>
+
+  <path d="M 637 872 V 896 H 883" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 883 872 V 896" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 760 896 V 916" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <rect x="520" y="916" width="480" height="120" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="536" y="938" font-size="12" font-weight="600" fill="#6d28d9">This slot has no arrow</text>
+  <text class="code" x="536" y="960" font-size="14" fill="#18181b">fn write(&amp;self)</text>
+  <text x="536" y="982" font-size="13" fill="#3f3f46">A write signature stops at the body.</text>
+  <text x="536" y="1000" font-size="13" fill="#3f3f46">Failure is the writer's error.</text>
+  <text x="536" y="1018" font-size="13" fill="#3f3f46">The macro appends Ok(()) after the statements.</text>
+  <path d="M 760 1036 V 1060" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <rect x="520" y="1060" width="480" height="78" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="536" y="1082" font-size="12" font-weight="600" fill="#6d28d9">Optional · after the signature</text>
+  <text class="code" x="536" y="1104" font-size="14" fill="#18181b">where { T: ToStream }</text>
+  <text x="536" y="1124" font-size="13" fill="#3f3f46">Bounds for this function only.</text>
+  <path d="M 760 1138 V 1162" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <rect x="520" y="1162" width="480" height="78" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="536" y="1184" font-size="12" font-weight="600" fill="#6d28d9">Required with the function</text>
+  <text class="code" x="536" y="1206" font-size="14" fill="#18181b">...</text>
+  <text x="536" y="1226" font-size="13" fill="#3f3f46">The encode goes here. The macro appends Ok(()).</text>
+  <path d="M 760 1240 V 1486" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <rect x="520" y="1486" width="480" height="230" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="536" y="1508" font-size="12" font-weight="600" fill="#6d28d9">Available in the body</text>
+  <text x="536" y="1528" font-size="13" fill="#3f3f46">The only write I/O. Each call awaits in an async impl.</text>
+  <text class="code" x="536" y="1552" font-size="14" fill="#18181b">stream!(&amp;value)</text>
+  <text x="536" y="1570" font-size="13" fill="#3f3f46">The argument is a reference to the value.</text>
+  <text class="code" x="536" y="1592" font-size="14" fill="#18181b">stream_with_state!(state =&gt; &amp;value)</text>
+  <text x="536" y="1610" font-size="13" fill="#3f3f46">Writes with that value's state. The right side is a reference.</text>
+  <text class="code" x="536" y="1632" font-size="14" fill="#18181b">bytes!(slice)</text>
+  <text x="536" y="1650" font-size="13" fill="#3f3f46">Writes a &amp;[u8]. The writer's error comes back directly.</text>
+
+  <path d="M 260 1818 V 1852 H 510" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 760 1716 V 1852 H 510" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 510 1852 V 1884" fill="none" stroke="#3f3f46" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+
+  <g id="ex1-head" class="disclosure" tabindex="0" role="button" aria-expanded="false" aria-controls="ex1-body">
+    <title>Show this example</title>
+    <rect x="20" y="1888" width="980" height="44" rx="10" fill="#fafafa" stroke="#27272a" stroke-width="1.5"/>
+    <path id="ex1-chevron" d="M 40 1904 L 47 1911 L 40 1918" fill="none" stroke="#3f3f46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="1915" font-size="14" font-weight="600" fill="#18181b">Example</text>
+  </g>
+  <g id="ex2-head" class="disclosure" tabindex="0" role="button" aria-expanded="false" aria-controls="ex2-body">
+    <title>Show this example</title>
+    <rect x="20" y="1944" width="980" height="44" rx="10" fill="#fafafa" stroke="#27272a" stroke-width="1.5"/>
+    <path id="ex2-chevron" d="M 40 1960 L 47 1967 L 40 1974" fill="none" stroke="#3f3f46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="1971" font-size="14" font-weight="600" fill="#18181b">Example · optional pieces</text>
+  </g>
+
+  <g id="ex1-body" style="display:none">
+  <rect x="20" y="1876" width="980" height="280" rx="10" fill="#fafafa" stroke="#27272a" stroke-width="1.5"/>
+  <text x="36" y="1898" font-size="12" font-weight="600" fill="#3f3f46">Example</text>
+  <text class="code" x="36" y="1922" font-size="14" fill="#18181b">streamable! {</text>
+  <text class="code" x="36" y="1942" font-size="14" fill="#18181b">    impl Byte {</text>
+  <text class="code" x="36" y="1962" font-size="14" fill="#18181b">        fn read() {</text>
+  <text class="code" x="36" y="1982" font-size="14" fill="#18181b">            let value = stream!(U8BE)?.0;</text>
+  <text class="code" x="36" y="2002" font-size="14" fill="#18181b">            Ok(Byte(value))</text>
+  <text class="code" x="36" y="2022" font-size="14" fill="#18181b">        }</text>
+  <text class="code" x="36" y="2042" font-size="14" fill="#18181b">        fn write(&amp;self) {</text>
+  <text class="code" x="36" y="2062" font-size="14" fill="#18181b">            stream!(&amp;U8BE(self.0))?;</text>
+  <text class="code" x="36" y="2082" font-size="14" fill="#18181b">        }</text>
+  <text class="code" x="36" y="2102" font-size="14" fill="#18181b">    }</text>
+  <text class="code" x="36" y="2122" font-size="14" fill="#18181b">}</text>
+  <text x="36" y="2146" font-size="14" fill="#3f3f46">Reads one byte through stream! and writes that byte back.</text>
+
+  <rect x="20" y="2180" width="980" height="818" rx="10" fill="#ffffff" stroke="#27272a" stroke-width="1.5"/>
+  <text x="36" y="2202" font-size="12" font-weight="600" fill="#3f3f46">Expands to</text>
+  <text class="code" x="36" y="2226" font-size="13" fill="#18181b">impl ReadError for Byte {</text>
+  <text class="code" x="36" y="2243" font-size="13" fill="#18181b">    type Error = !;</text>
+  <text class="code" x="36" y="2260" font-size="13" fill="#18181b">}</text>
+  <text class="code" x="36" y="2277" font-size="13" fill="#18181b">impl FromStream for Byte {</text>
+  <text class="code" x="36" y="2294" font-size="13" fill="#18181b">    fn from_stream&lt;S&gt;(stream: &amp;mut S)</text>
+  <text class="code" x="36" y="2311" font-size="13" fill="#18181b">        -&gt; Result&lt;Self, DecodeInterrupt&lt;Self::Error, S::Error&gt;&gt;</text>
+  <text class="code" x="36" y="2328" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="2345" font-size="13" fill="#18181b">        S: StreamReader,</text>
+  <text class="code" x="36" y="2362" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="2379" font-size="13" fill="#18181b">        let value = &lt;U8BE as FromStream&gt;::from_stream(stream)?.0;</text>
+  <text class="code" x="36" y="2396" font-size="13" fill="#18181b">        Ok(Byte(value))</text>
+  <text class="code" x="36" y="2413" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="2430" font-size="13" fill="#18181b">}</text>
+  <text class="code" x="36" y="2447" font-size="13" fill="#18181b">impl ToStream for Byte {</text>
+  <text class="code" x="36" y="2464" font-size="13" fill="#18181b">    fn to_stream&lt;S&gt;(&amp;self, stream: &amp;mut S) -&gt; Result&lt;(), S::Error&gt;</text>
+  <text class="code" x="36" y="2481" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="2498" font-size="13" fill="#18181b">        S: StreamWriter,</text>
+  <text class="code" x="36" y="2515" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="2532" font-size="13" fill="#18181b">        ToStream::to_stream(&amp;U8BE(self.0), stream)?;</text>
+  <text class="code" x="36" y="2549" font-size="13" fill="#18181b">        Ok(())</text>
+  <text class="code" x="36" y="2566" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="2583" font-size="13" fill="#18181b">}</text>
+    <text class="code" x="36" y="2617" font-size="13" fill="#18181b">#[cfg(features = async)]</text>
+  <text class="code" x="36" y="2634" font-size="13" fill="#18181b">impl AsyncFromStream for Byte {</text>
+  <text class="code" x="36" y="2651" font-size="13" fill="#18181b">    async fn from_stream_async&lt;S&gt;(stream: &amp;mut S)</text>
+  <text class="code" x="36" y="2668" font-size="13" fill="#18181b">        -&gt; Result&lt;Self, DecodeInterrupt&lt;Self::Error, S::Error&gt;&gt;</text>
+  <text class="code" x="36" y="2685" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="2702" font-size="13" fill="#18181b">        S: AsyncStreamReader,</text>
+  <text class="code" x="36" y="2719" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="2736" font-size="13" fill="#18181b">        let value = &lt;U8BE as AsyncFromStream&gt;::from_stream_async(stream).await?.0;</text>
+  <text class="code" x="36" y="2753" font-size="13" fill="#18181b">        Ok(Byte(value))</text>
+  <text class="code" x="36" y="2770" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="2787" font-size="13" fill="#18181b">}</text>
+  <text class="code" x="36" y="2804" font-size="13" fill="#18181b">#[cfg(features = async)]</text>
+  <text class="code" x="36" y="2821" font-size="13" fill="#18181b">impl AsyncToStream for Byte {</text>
+  <text class="code" x="36" y="2838" font-size="13" fill="#18181b">    async fn to_stream_async&lt;S&gt;(&amp;self, stream: &amp;mut S) -&gt; Result&lt;(), S::Error&gt;</text>
+  <text class="code" x="36" y="2855" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="2872" font-size="13" fill="#18181b">        S: AsyncStreamWriter,</text>
+  <text class="code" x="36" y="2889" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="2906" font-size="13" fill="#18181b">        AsyncToStream::to_stream_async(&amp;U8BE(self.0), stream).await?;</text>
+  <text class="code" x="36" y="2923" font-size="13" fill="#18181b">        Ok(())</text>
+  <text class="code" x="36" y="2940" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="2957" font-size="13" fill="#18181b">}</text>
+  <text x="36" y="2980" font-size="13" fill="#3f3f46">stream is the reader parameter.</text>
+  </g>
+  <g id="ex2-body" style="display:none">
+  <rect x="20" y="3022" width="980" height="614" rx="10" fill="#fafafa" stroke="#27272a" stroke-width="1.5"/>
+  <text x="36" y="3044" font-size="12" font-weight="600" fill="#3f3f46">Example · optional pieces</text>
+  <text class="code" x="36" y="3068" font-size="14" fill="#18181b">streamable! {</text>
+  <text class="code" x="36" y="3086" font-size="14" fill="#18181b">    impl [T, const N: usize] Packet&lt;T, N&gt;</text>
+  <text class="code" x="36" y="3104" font-size="14" fill="#18181b">    where { T: ReadError }</text>
+  <text class="code" x="36" y="3122" font-size="14" fill="#18181b">    {</text>
+  <text class="code" x="36" y="3140" font-size="14" fill="#18181b">        async { T: AsyncFromStream&lt;Error = PacketError&gt; }</text>
+  <text class="code" x="36" y="3158" font-size="14" fill="#18181b">        fn read(state: &amp;mut T::State) -&gt; Result&lt;Self, PacketError&gt;</text>
+  <text class="code" x="36" y="3176" font-size="14" fill="#18181b">        where { T: FromStream&lt;Error = PacketError&gt; }</text>
+  <text class="code" x="36" y="3194" font-size="14" fill="#18181b">        {</text>
+  <text class="code" x="36" y="3212" font-size="14" fill="#18181b">            let header = stream!(U8BE)?.0;</text>
+  <text class="code" x="36" y="3230" font-size="14" fill="#18181b">            let kept = limited!(keep 4, {</text>
+  <text class="code" x="36" y="3248" font-size="14" fill="#18181b">                stream!(U8BE)?.0</text>
+  <text class="code" x="36" y="3266" font-size="14" fill="#18181b">            });</text>
+  <text class="code" x="36" y="3284" font-size="14" fill="#18181b">            skip!(header as usize)?;</text>
+  <text class="code" x="36" y="3302" font-size="14" fill="#18181b">            let value = limited!(discard N, {</text>
+  <text class="code" x="36" y="3320" font-size="14" fill="#18181b">                let mut byte = [0; 1];</text>
+  <text class="code" x="36" y="3338" font-size="14" fill="#18181b">                bytes!(&amp;mut byte)?;</text>
+  <text class="code" x="36" y="3356" font-size="14" fill="#18181b">                stream_with_state!(state =&gt; T)?</text>
+  <text class="code" x="36" y="3374" font-size="14" fill="#18181b">            });</text>
+  <text class="code" x="36" y="3392" font-size="14" fill="#18181b">            Ok(Packet(value, kept))</text>
+  <text class="code" x="36" y="3410" font-size="14" fill="#18181b">        }</text>
+  <text class="code" x="36" y="3428" font-size="14" fill="#18181b">        async { T: AsyncToStream }</text>
+  <text class="code" x="36" y="3446" font-size="14" fill="#18181b">        fn write(&amp;self, state: &amp;mut T::State)</text>
+  <text class="code" x="36" y="3464" font-size="14" fill="#18181b">        where { T: ToStream }</text>
+  <text class="code" x="36" y="3482" font-size="14" fill="#18181b">        {</text>
+  <text class="code" x="36" y="3500" font-size="14" fill="#18181b">            stream!(&amp;U8BE(self.tag))?;</text>
+  <text class="code" x="36" y="3518" font-size="14" fill="#18181b">            stream_with_state!(state =&gt; &amp;self.value))?;</text>
+  <text class="code" x="36" y="3536" font-size="14" fill="#18181b">            bytes!(&amp;self.rest[..])?;</text>
+  <text class="code" x="36" y="3554" font-size="14" fill="#18181b">        }</text>
+  <text class="code" x="36" y="3572" font-size="14" fill="#18181b">    }</text>
+  <text class="code" x="36" y="3590" font-size="14" fill="#18181b">}</text>
+  <text x="36" y="3614" font-size="14" fill="#3f3f46">Generics, an impl bound, async bounds, caller state, a named error, function bounds, and every helper.</text>
+  <rect x="20" y="3660" width="980" height="2739" rx="10" fill="#ffffff" stroke="#27272a" stroke-width="1.5"/>
+  <text x="36" y="3682" font-size="12" font-weight="600" fill="#3f3f46">Expands to</text>
+  <text class="code" x="36" y="3706" font-size="13" fill="#18181b">impl&lt;T, const N: usize&gt; ReadError for Packet&lt;T, N&gt;</text>
+  <text class="code" x="36" y="3723" font-size="13" fill="#18181b">where</text>
+  <text class="code" x="36" y="3740" font-size="13" fill="#18181b">    T: ReadError,</text>
+  <text class="code" x="36" y="3757" font-size="13" fill="#18181b">{</text>
+  <text class="code" x="36" y="3774" font-size="13" fill="#18181b">    type Error = PacketError;</text>
+  <text class="code" x="36" y="3791" font-size="13" fill="#18181b">}</text>
+  <text class="code" x="36" y="3808" font-size="13" fill="#18181b">impl&lt;T, const N: usize&gt; FromStreamWithState for Packet&lt;T, N&gt;</text>
+  <text class="code" x="36" y="3825" font-size="13" fill="#18181b">where</text>
+  <text class="code" x="36" y="3842" font-size="13" fill="#18181b">    T: ReadError,</text>
+  <text class="code" x="36" y="3859" font-size="13" fill="#18181b">    T: FromStream&lt;Error = PacketError&gt;,</text>
+  <text class="code" x="36" y="3876" font-size="13" fill="#18181b">{</text>
+  <text class="code" x="36" y="3893" font-size="13" fill="#18181b">    type State = T::State;</text>
+  <text class="code" x="36" y="3910" font-size="13" fill="#18181b">    fn from_stream_with_state&lt;S&gt;(</text>
+  <text class="code" x="36" y="3927" font-size="13" fill="#18181b">        state: &amp;mut Self::State,</text>
+  <text class="code" x="36" y="3944" font-size="13" fill="#18181b">        stream: &amp;mut S,</text>
+  <text class="code" x="36" y="3961" font-size="13" fill="#18181b">    ) -&gt; Result&lt;Self, DecodeInterrupt&lt;Self::Error, S::Error&gt;&gt;</text>
+  <text class="code" x="36" y="3978" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="3995" font-size="13" fill="#18181b">        S: StreamReader,</text>
+  <text class="code" x="36" y="4012" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="4029" font-size="13" fill="#18181b">        let header = &lt;U8BE as FromStream&gt;::from_stream(stream)?.0;</text>
+  <text class="code" x="36" y="4046" font-size="13" fill="#18181b">        let kept = {</text>
+  <text class="code" x="36" y="4063" font-size="13" fill="#18181b">            let mut limited = LimitedReader::new(&amp;mut *stream, 4);</text>
+  <text class="code" x="36" y="4080" font-size="13" fill="#18181b">            let limited_value =</text>
+  <text class="code" x="36" y="4097" font-size="13" fill="#18181b">                &lt;U8BE as FromStream&gt;::from_stream(&amp;mut limited)?.0;</text>
+  <text class="code" x="36" y="4114" font-size="13" fill="#18181b">            limited_value</text>
+  <text class="code" x="36" y="4131" font-size="13" fill="#18181b">        };</text>
+  <text class="code" x="36" y="4148" font-size="13" fill="#18181b">        {</text>
+  <text class="code" x="36" y="4165" font-size="13" fill="#18181b">            let count: usize = header as usize;</text>
+  <text class="code" x="36" y="4182" font-size="13" fill="#18181b">            StreamReader::skip_bytes(stream, count)</text>
+  <text class="code" x="36" y="4199" font-size="13" fill="#18181b">                .map_err(DecodeInterrupt::StreamError)?;</text>
+  <text class="code" x="36" y="4216" font-size="13" fill="#18181b">        }</text>
+  <text class="code" x="36" y="4233" font-size="13" fill="#18181b">        let value = {</text>
+  <text class="code" x="36" y="4250" font-size="13" fill="#18181b">            let mut limited = LimitedReader::new(&amp;mut *stream, N);</text>
+  <text class="code" x="36" y="4267" font-size="13" fill="#18181b">            let limited_value = {</text>
+  <text class="code" x="36" y="4284" font-size="13" fill="#18181b">                let mut byte = [0; 1];</text>
+  <text class="code" x="36" y="4301" font-size="13" fill="#18181b">                {</text>
+  <text class="code" x="36" y="4318" font-size="13" fill="#18181b">                    let bytes: &amp;mut [u8] = &amp;mut byte;</text>
+  <text class="code" x="36" y="4335" font-size="13" fill="#18181b">                    StreamReader::read_bytes(&amp;mut limited, bytes)</text>
+  <text class="code" x="36" y="4352" font-size="13" fill="#18181b">                        .map_err(DecodeInterrupt::StreamError)?;</text>
+  <text class="code" x="36" y="4369" font-size="13" fill="#18181b">                }</text>
+  <text class="code" x="36" y="4386" font-size="13" fill="#18181b">                {</text>
+  <text class="code" x="36" y="4403" font-size="13" fill="#18181b">                    let state: &amp;mut &lt;T as FromStreamWithState&gt;::State = state;</text>
+  <text class="code" x="36" y="4420" font-size="13" fill="#18181b">                    &lt;T as FromStreamWithState&gt;::from_stream_with_state(</text>
+  <text class="code" x="36" y="4437" font-size="13" fill="#18181b">                        state,</text>
+  <text class="code" x="36" y="4454" font-size="13" fill="#18181b">                        &amp;mut limited,</text>
+  <text class="code" x="36" y="4471" font-size="13" fill="#18181b">                    )?</text>
+  <text class="code" x="36" y="4488" font-size="13" fill="#18181b">                }</text>
+  <text class="code" x="36" y="4505" font-size="13" fill="#18181b">            };</text>
+  <text class="code" x="36" y="4522" font-size="13" fill="#18181b">            limited.discard_remaining()</text>
+  <text class="code" x="36" y="4539" font-size="13" fill="#18181b">                .map_err(DecodeInterrupt::StreamError)?;</text>
+  <text class="code" x="36" y="4556" font-size="13" fill="#18181b">            limited_value</text>
+  <text class="code" x="36" y="4573" font-size="13" fill="#18181b">        };</text>
+  <text class="code" x="36" y="4590" font-size="13" fill="#18181b">        Ok(Packet(value, kept))</text>
+  <text class="code" x="36" y="4607" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="4624" font-size="13" fill="#18181b">}</text>
+  <text class="code" x="36" y="4641" font-size="13" fill="#18181b">impl&lt;T, const N: usize&gt; ToStreamWithState for Packet&lt;T, N&gt;</text>
+  <text class="code" x="36" y="4658" font-size="13" fill="#18181b">where</text>
+  <text class="code" x="36" y="4675" font-size="13" fill="#18181b">    T: ReadError,</text>
+  <text class="code" x="36" y="4692" font-size="13" fill="#18181b">    T: ToStream,</text>
+  <text class="code" x="36" y="4709" font-size="13" fill="#18181b">{</text>
+  <text class="code" x="36" y="4726" font-size="13" fill="#18181b">    type State = T::State;</text>
+  <text class="code" x="36" y="4743" font-size="13" fill="#18181b">    fn to_stream_with_state&lt;S&gt;(</text>
+  <text class="code" x="36" y="4760" font-size="13" fill="#18181b">        &amp;self,</text>
+  <text class="code" x="36" y="4777" font-size="13" fill="#18181b">        state: &amp;mut Self::State,</text>
+  <text class="code" x="36" y="4794" font-size="13" fill="#18181b">        stream: &amp;mut S,</text>
+  <text class="code" x="36" y="4811" font-size="13" fill="#18181b">    ) -&gt; Result&lt;(), S::Error&gt;</text>
+  <text class="code" x="36" y="4828" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="4845" font-size="13" fill="#18181b">        S: StreamWriter,</text>
+  <text class="code" x="36" y="4862" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="4879" font-size="13" fill="#18181b">        ToStream::to_stream(&amp;U8BE(self.tag), stream)?;</text>
+  <text class="code" x="36" y="4896" font-size="13" fill="#18181b">        ToStreamWithState::to_stream_with_state(&amp;self.value, state, stream)?;</text>
+  <text class="code" x="36" y="4913" font-size="13" fill="#18181b">        {</text>
+  <text class="code" x="36" y="4930" font-size="13" fill="#18181b">            let bytes: &amp;[u8] = &amp;self.rest[..];</text>
+  <text class="code" x="36" y="4947" font-size="13" fill="#18181b">            stream.write_bytes(bytes)?;</text>
+  <text class="code" x="36" y="4964" font-size="13" fill="#18181b">        }</text>
+  <text class="code" x="36" y="4981" font-size="13" fill="#18181b">        Ok(())</text>
+  <text class="code" x="36" y="4998" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="5015" font-size="13" fill="#18181b">}</text>
+    <text class="code" x="36" y="5049" font-size="13" fill="#18181b">#[cfg(features = async)]</text>
+  <text class="code" x="36" y="5066" font-size="13" fill="#18181b">impl&lt;T, const N: usize&gt; AsyncFromStreamWithState for Packet&lt;T, N&gt;</text>
+  <text class="code" x="36" y="5083" font-size="13" fill="#18181b">where</text>
+  <text class="code" x="36" y="5100" font-size="13" fill="#18181b">    T: ReadError,</text>
+  <text class="code" x="36" y="5117" font-size="13" fill="#18181b">    T: AsyncFromStream&lt;Error = PacketError&gt;,</text>
+  <text class="code" x="36" y="5134" font-size="13" fill="#18181b">{</text>
+  <text class="code" x="36" y="5151" font-size="13" fill="#18181b">    type State = T::State;</text>
+  <text class="code" x="36" y="5168" font-size="13" fill="#18181b">    async fn from_stream_with_state_async&lt;S&gt;(</text>
+  <text class="code" x="36" y="5185" font-size="13" fill="#18181b">        state: &amp;mut Self::State,</text>
+  <text class="code" x="36" y="5202" font-size="13" fill="#18181b">        stream: &amp;mut S,</text>
+  <text class="code" x="36" y="5219" font-size="13" fill="#18181b">    ) -&gt; Result&lt;Self, DecodeInterrupt&lt;Self::Error, S::Error&gt;&gt;</text>
+  <text class="code" x="36" y="5236" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="5253" font-size="13" fill="#18181b">        S: AsyncStreamReader,</text>
+  <text class="code" x="36" y="5270" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="5287" font-size="13" fill="#18181b">        let header = &lt;U8BE as AsyncFromStream&gt;::from_stream_async(stream).await?.0;</text>
+  <text class="code" x="36" y="5304" font-size="13" fill="#18181b">        let kept = {</text>
+  <text class="code" x="36" y="5321" font-size="13" fill="#18181b">            let mut limited = LimitedReader::new(&amp;mut *stream, 4);</text>
+  <text class="code" x="36" y="5338" font-size="13" fill="#18181b">            let limited_value =</text>
+  <text class="code" x="36" y="5355" font-size="13" fill="#18181b">                &lt;U8BE as AsyncFromStream&gt;::from_stream_async(&amp;mut limited).await?.0;</text>
+  <text class="code" x="36" y="5372" font-size="13" fill="#18181b">            limited_value</text>
+  <text class="code" x="36" y="5389" font-size="13" fill="#18181b">        };</text>
+  <text class="code" x="36" y="5406" font-size="13" fill="#18181b">        {</text>
+  <text class="code" x="36" y="5423" font-size="13" fill="#18181b">            let count: usize = header as usize;</text>
+  <text class="code" x="36" y="5440" font-size="13" fill="#18181b">            AsyncStreamReader::skip_bytes_async(stream, count)</text>
+  <text class="code" x="36" y="5457" font-size="13" fill="#18181b">                .await</text>
+  <text class="code" x="36" y="5474" font-size="13" fill="#18181b">                .map_err(DecodeInterrupt::StreamError)?;</text>
+  <text class="code" x="36" y="5491" font-size="13" fill="#18181b">        }</text>
+  <text class="code" x="36" y="5508" font-size="13" fill="#18181b">        let value = {</text>
+  <text class="code" x="36" y="5525" font-size="13" fill="#18181b">            let mut limited = LimitedReader::new(&amp;mut *stream, N);</text>
+  <text class="code" x="36" y="5542" font-size="13" fill="#18181b">            let limited_value = {</text>
+  <text class="code" x="36" y="5559" font-size="13" fill="#18181b">                let mut byte = [0; 1];</text>
+  <text class="code" x="36" y="5576" font-size="13" fill="#18181b">                {</text>
+  <text class="code" x="36" y="5593" font-size="13" fill="#18181b">                    let bytes: &amp;mut [u8] = &amp;mut byte;</text>
+  <text class="code" x="36" y="5610" font-size="13" fill="#18181b">                    AsyncStreamReader::read_bytes_async(&amp;mut limited, bytes)</text>
+  <text class="code" x="36" y="5627" font-size="13" fill="#18181b">                        .await</text>
+  <text class="code" x="36" y="5644" font-size="13" fill="#18181b">                        .map_err(DecodeInterrupt::StreamError)?;</text>
+  <text class="code" x="36" y="5661" font-size="13" fill="#18181b">                }</text>
+  <text class="code" x="36" y="5678" font-size="13" fill="#18181b">                {</text>
+  <text class="code" x="36" y="5695" font-size="13" fill="#18181b">                    let state: &amp;mut &lt;T as AsyncFromStreamWithState&gt;::State = state;</text>
+  <text class="code" x="36" y="5712" font-size="13" fill="#18181b">                    &lt;T as AsyncFromStreamWithState&gt;::from_stream_with_state_async(</text>
+  <text class="code" x="36" y="5729" font-size="13" fill="#18181b">                        state,</text>
+  <text class="code" x="36" y="5746" font-size="13" fill="#18181b">                        &amp;mut limited,</text>
+  <text class="code" x="36" y="5763" font-size="13" fill="#18181b">                    )</text>
+  <text class="code" x="36" y="5780" font-size="13" fill="#18181b">                    .await?</text>
+  <text class="code" x="36" y="5797" font-size="13" fill="#18181b">                }</text>
+  <text class="code" x="36" y="5814" font-size="13" fill="#18181b">            };</text>
+  <text class="code" x="36" y="5831" font-size="13" fill="#18181b">            limited.discard_remaining_async()</text>
+  <text class="code" x="36" y="5848" font-size="13" fill="#18181b">                .await</text>
+  <text class="code" x="36" y="5865" font-size="13" fill="#18181b">                .map_err(DecodeInterrupt::StreamError)?;</text>
+  <text class="code" x="36" y="5882" font-size="13" fill="#18181b">            limited_value</text>
+  <text class="code" x="36" y="5899" font-size="13" fill="#18181b">        };</text>
+  <text class="code" x="36" y="5916" font-size="13" fill="#18181b">        Ok(Packet(value, kept))</text>
+  <text class="code" x="36" y="5933" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="5950" font-size="13" fill="#18181b">}</text>
+  <text class="code" x="36" y="5967" font-size="13" fill="#18181b">#[cfg(features = async)]</text>
+  <text class="code" x="36" y="5984" font-size="13" fill="#18181b">impl&lt;T, const N: usize&gt; AsyncToStreamWithState for Packet&lt;T, N&gt;</text>
+  <text class="code" x="36" y="6001" font-size="13" fill="#18181b">where</text>
+  <text class="code" x="36" y="6018" font-size="13" fill="#18181b">    T: ReadError,</text>
+  <text class="code" x="36" y="6035" font-size="13" fill="#18181b">    T: AsyncToStream,</text>
+  <text class="code" x="36" y="6052" font-size="13" fill="#18181b">{</text>
+  <text class="code" x="36" y="6069" font-size="13" fill="#18181b">    type State = T::State;</text>
+  <text class="code" x="36" y="6086" font-size="13" fill="#18181b">    async fn to_stream_with_state_async&lt;S&gt;(</text>
+  <text class="code" x="36" y="6103" font-size="13" fill="#18181b">        &amp;self,</text>
+  <text class="code" x="36" y="6120" font-size="13" fill="#18181b">        state: &amp;mut Self::State,</text>
+  <text class="code" x="36" y="6137" font-size="13" fill="#18181b">        stream: &amp;mut S,</text>
+  <text class="code" x="36" y="6154" font-size="13" fill="#18181b">    ) -&gt; Result&lt;(), S::Error&gt;</text>
+  <text class="code" x="36" y="6171" font-size="13" fill="#18181b">    where</text>
+  <text class="code" x="36" y="6188" font-size="13" fill="#18181b">        S: AsyncStreamWriter,</text>
+  <text class="code" x="36" y="6205" font-size="13" fill="#18181b">    {</text>
+  <text class="code" x="36" y="6222" font-size="13" fill="#18181b">        AsyncToStream::to_stream_async(&amp;U8BE(self.tag), stream).await?;</text>
+  <text class="code" x="36" y="6239" font-size="13" fill="#18181b">        AsyncToStreamWithState::to_stream_with_state_async(&amp;self.value, state, stream).await?;</text>
+  <text class="code" x="36" y="6256" font-size="13" fill="#18181b">        {</text>
+  <text class="code" x="36" y="6273" font-size="13" fill="#18181b">            let bytes: &amp;[u8] = &amp;self.rest[..];</text>
+  <text class="code" x="36" y="6290" font-size="13" fill="#18181b">            stream.write_bytes_async(bytes).await?;</text>
+  <text class="code" x="36" y="6307" font-size="13" fill="#18181b">        }</text>
+  <text class="code" x="36" y="6324" font-size="13" fill="#18181b">        Ok(())</text>
+  <text class="code" x="36" y="6341" font-size="13" fill="#18181b">    }</text>
+  <text class="code" x="36" y="6358" font-size="13" fill="#18181b">}</text>
+  <text x="36" y="6381" font-size="13" fill="#3f3f46">stream is the reader parameter. limited is the reader inside a limit. limited_value is the block result.</text>
+  </g>
+  <script type="text/javascript"><![CDATA[
+    (function () {
+      var svg = document.documentElement;
+      var canvas = document.getElementById("canvas");
+      var head1 = document.getElementById("ex1-head");
+      var head2 = document.getElementById("ex2-head");
+      var body1 = document.getElementById("ex1-body");
+      var body2 = document.getElementById("ex2-body");
+      var chev1 = document.getElementById("ex1-chevron");
+      var chev2 = document.getElementById("ex2-chevron");
+      var open1 = false;
+      var open2 = false;
+      var headY = 1888;
+      var headH = 44;
+      var headGap = 12;
+      var blockGap = 16;
+      var pad = 24;
+      var body1Y = 1876;
+      var body1End = 2998;
+      var body2Y = 3022;
+      var body2End = 6399;
+
+      function show(body, shift) {
+        body.style.display = "inline";
+        body.setAttribute("transform", "translate(0 " + shift + ")");
+      }
+      function hide(body) {
+        body.style.display = "none";
+        body.removeAttribute("transform");
+      }
+      function layout() {
+        var y = headY + headH;
+        if (open1) {
+          y += blockGap;
+          show(body1, y - body1Y);
+          y += body1End - body1Y;
+        } else {
+          hide(body1);
+        }
+        y += headGap;
+        head2.setAttribute("transform", "translate(0 " + (y - (headY + headH + headGap)) + ")");
+        y += headH;
+        if (open2) {
+          y += blockGap;
+          show(body2, y - body2Y);
+          y += body2End - body2Y;
+        } else {
+          hide(body2);
+        }
+        y += pad;
+        svg.setAttribute("height", String(y));
+        svg.setAttribute("viewBox", "0 0 1020 " + y);
+        canvas.setAttribute("height", String(y));
+        chev1.setAttribute("transform", open1 ? "rotate(90 43.5 1911)" : "");
+        chev2.setAttribute("transform", open2 ? "rotate(90 43.5 1967)" : "");
+        head1.setAttribute("aria-expanded", open1 ? "true" : "false");
+        head2.setAttribute("aria-expanded", open2 ? "true" : "false");
+      }
+      function bind(head, which) {
+        function toggle() {
+          if (which === 1) open1 = !open1;
+          else open2 = !open2;
+          layout();
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle();
+          }
+        });
+      }
+      bind(head1, 1);
+      bind(head2, 2);
+      layout();
+    })();
+  ]]></script>
+</svg>
