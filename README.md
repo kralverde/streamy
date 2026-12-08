@@ -2,6 +2,14 @@
 
 streamy is a `no_std` crate for streaming fixed-length and length-prefixed payloads from a byte stream. A payload is described once, in a `streamable!` block. That block is the synchronous read and write. With the `async` feature, the same block is also the asynchronous implementation: the macro puts `.await` on each helper, and the function stays the one you wrote.
 
+## Features
+
+Every feature is off unless you enable it. With none of them, `&[u8]` reads and `&mut [u8]` writes. A short slice returns `EndOfInput`.
+
+* `std` implements the read traits for every `std::io::Read` and the write traits for every `std::io::Write`. A short read returns `std::io::Error`.
+* `async` adds the asynchronous read and write traits. The same `streamable!` block is that implementation. `&[u8]` reads and `&mut [u8]` writes. `Blocking` wraps a sync stream and calls its sync methods. That future blocks the current thread while the sync stream blocks.
+* `tuples` implements the read and write traits for tuples of 1 to 12 elements. Arrays and `()` are implemented either way.
+
 ## How `streamable!` is laid out
 
 ![streamable! in source order](docs/streamable.svg)
