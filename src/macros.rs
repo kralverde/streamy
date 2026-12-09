@@ -173,9 +173,10 @@ macro_rules! __if_async {
 /// # Helpers
 ///
 /// `stream!`, `stream_with_state!`, `bytes!`, and `skip!` are defined inside each
-/// generated function. `limited!` is defined inside each generated read. They
-/// are the only I/O operations, and in the async impl they are the only
-/// `.await` points.
+/// generated function. `limited!` is defined inside each generated read.
+/// `remaining!()` is defined inside each `limited!` block. The I/O helpers are
+/// the only I/O operations, and in the async impl they are the only `.await`
+/// points. `remaining!()` reads the limit counter and does not await.
 ///
 /// On read:
 ///
@@ -190,7 +191,9 @@ macro_rules! __if_async {
 ///   `count` bytes. `keep` leaves unread bytes in the stream. The block
 ///   shadows the stream with a
 ///   [`LimitedReader`](crate::implementations::LimitedReader), and the helpers
-///   inside the block read that reader. `?` and `return` leave the function.
+///   inside the block read that reader. `remaining!()` is how many of those
+///   bytes are still allowed. A nested `limited!` reports that inner limit.
+///   `?` and `return` leave the function.
 ///   The block's value is the value of its body. A stream error, including a
 ///   limit error, propagates with `?`.
 ///
@@ -610,6 +613,12 @@ macro_rules! streamable {
                     };
                     (discard $limited_count:expr, $limited_body:tt) => {
                         streamy_limit!(discard &mut _streamy_stream, $limited_count, $limited_body)
+                    };
+                }
+                #[allow(unused_macros)]
+                macro_rules! remaining {
+                    () => {
+                        _streamy_stream.remaining()
                     };
                 }
                 let _streamy_value = $body;
@@ -1385,6 +1394,25 @@ mod tests {
         }
     }
 
+    /// `remaining!()` reports the bytes the current limit still allows.
+    #[derive(Debug, PartialEq, Eq)]
+    struct Remainder(usize, u8, usize, usize);
+
+    streamable! {
+        impl Remainder {
+            fn read() {
+                let (before, value, after, inner) = limited!(discard 4, {
+                    let before = remaining!();
+                    let value = stream!(U8BE)?.0;
+                    let inner = limited!(discard 2, { remaining!() });
+                    let after = remaining!();
+                    (before, value, after, inner)
+                });
+                Ok(Remainder(before, value, after, inner))
+            }
+        }
+    }
+
     #[derive(Debug, PartialEq, Eq)]
     struct CheckedWindow(u8, u8);
 
@@ -1424,6 +1452,10 @@ mod tests {
                 assert_eq!(
                     CheckedWindow::$read(&mut &[9u8, 1, 2, 7][..]) $($await)* .unwrap(),
                     CheckedWindow(9, 7)
+                );
+                assert_eq!(
+                    Remainder::$read(&mut &[9u8, 1, 2, 3][..]) $($await)* .unwrap(),
+                    Remainder(4, 9, 1, 2)
                 );
                 assert!(matches!(
                     CheckedWindow::$read(&mut &[0u8, 1, 2, 7][..]) $($await)* .unwrap_err(),

@@ -20,7 +20,7 @@ The examples under the diagram open when the file is opened directly: [docs/stre
 
 ## Fixed fields, then a prefix
 
-`stream!` of a primitive, and `bytes!` into an array of known size, read a fixed number of bytes. A length prefix is one of those fixed fields followed by `limited!`. `limited!(discard length, { ... })` reads inside that many bytes and skips whatever the body left over. `limited!(keep length, { ... })` leaves those leftover bytes in the stream.
+`stream!` of a primitive, and `bytes!` into an array of known size, read a fixed number of bytes. A length prefix is one of those fixed fields followed by `limited!`. `limited!(discard length, { ... })` reads inside that many bytes and skips whatever the body left over. `limited!(keep length, { ... })` leaves those leftover bytes in the stream. `remaining!()` inside the block is how many of those bytes are still allowed.
 
 This frame is a `u16` length, then a `u8` kind and a `u32` nonce. The length counts the bytes after itself.
 
